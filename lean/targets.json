@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-064013-4C39-PrimeIndicesDivideTheCorrespondingSomosVolumeCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "41d3d96f81535edf770171a189334068daef3c949bdac0a8817471abe72d1d47",
+      "source": {
+        "revision": "28e57100c6b90609caa42253a32a4a834b725a90",
+        "path": "README.md",
+        "sha256": "bbb33c2240b161473670e1eb6eab8c413cf34f2f9ecc1db0905802ed84da3165",
+        "authors": [
+          "Michael Somos"
+        ],
+        "locator": "OEIS A115047, COMMENTS, Michael Somos, Sep 20 2014. See NAME and OFFSET for the recurrence and its domain.",
+        "prior_credit": "The original comment makes no exception for the first index. The Trureturing formalization refutes the conjecture at the prime three, where the term is one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a(3)=1$ and, for each integer $n>3$, define\n$$a(n)=\\sum_{i=1}^{n-3}\\frac{\\binom{n-4}{i-1}\\binom{n}{i+1}a(i+2)a(n-i)\\,i(n-i-2)}{2(n-1)}.$$\nIs it true that for every prime $p\\ge 3$ there exists an integer $k$ such that $a(p)=pk$?",
+          "title": "Somos’s prime divisibility conjecture for OEIS A115047",
+          "value": "The prime at the first index tests whether the claimed divisibility holds over the entire published domain."
+        },
+        "zh": {
+          "statement": "令 $a(3)=1$，对每个整数 $n>3$，定义\n$$a(n)=\\sum_{i=1}^{n-3}\\frac{\\binom{n-4}{i-1}\\binom{n}{i+1}a(i+2)a(n-i)\\,i(n-i-2)}{2(n-1)}.$$\n是否对每个素数 $p\\ge 3$ 都存在整数 $k$ 使得 $a(p)=pk$？",
+          "title": "索莫斯关于 OEIS A115047 的素数整除猜想",
+          "value": "首项下标本身就是素数，可用来检验整除断言是否覆盖原条目给出的整个定义域。"
+        }
+      }
+    }
+  }
 }
