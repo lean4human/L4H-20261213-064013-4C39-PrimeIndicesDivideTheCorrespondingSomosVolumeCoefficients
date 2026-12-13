@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(3)=1$ and, for each integer $n>3$, define\n$$a(n)=\\sum_{i=1}^{n-3}\\frac{\\binom{n-4}{i-1}\\binom{n}{i+1}a(i+2)a(n-i)\\,i(n-i-2)}{2(n-1)}.$$\nIs it true that for every prime $p\\ge 3$ there exists an integer $k$ such that $a(p)=pk$?",
+      "id": "prime-divisibility",
+      "lean_fragment": "def somosVolume (n : ℕ) : ℚ :=\n  if h : 3 < n then\n    ∑ i ∈ (Finset.Icc 1 (n - 3)).attach,\n      (n - 4).choose (i.val - 1) * (n.choose (i.val + 1) : ℚ) *\n        somosVolume (i.val + 2) * somosVolume (n - i.val) * (i.val : ℚ) *\n        ((n - i.val - 2 : ℕ) : ℚ) / (2 * ((n - 1 : ℕ) : ℚ))\n  else if n = 3 then 1 else 0\ntermination_by n\ndecreasing_by\n  all_goals\n    have hi := Finset.mem_Icc.mp i.property\n    omega\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → n.Prime → ∃ k : ℤ, somosVolume n = ((n : ℤ) * k : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28e57100c6b90609caa42253a32a4a834b725a90",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement retains the offset and integer witness so that a single counterexample decides the original claim.",
+      "credit": "Michael Somos posed the conjecture in OEIS A115047 in September 2014. Trureturing supplied the formal refutation.",
+      "motivation": "The first prime in the domain tests the full extent of the claimed divisibility.",
+      "statement": "Let $a(3)=1$ and, for each integer $n>3$, define\n$$a(n)=\\sum_{i=1}^{n-3}\\frac{\\binom{n-4}{i-1}\\binom{n}{i+1}a(i+2)a(n-i)\\,i(n-i-2)}{2(n-1)}.$$\nIs it true that for every prime $p\\ge 3$ there exists an integer $k$ such that $a(p)=pk$?",
+      "title": "Somos’s prime divisibility conjecture for OEIS A115047"
+    },
+    "zh": {
+      "contribution": "形式化命题保留原序列起始下标与整数倍要求，可以用单个反例判定原猜想。",
+      "credit": "迈克尔·索莫斯在二〇一四年九月的 OEIS A115047 评论中提出猜想，Trureturing 已给出形式化否证。",
+      "motivation": "从定义域内的第一个素数出发，可以检验原猜想是否覆盖整个定义域。",
+      "statement": "令 $a(3)=1$，对每个整数 $n>3$，定义\n$$a(n)=\\sum_{i=1}^{n-3}\\frac{\\binom{n-4}{i-1}\\binom{n}{i+1}a(i+2)a(n-i)\\,i(n-i-2)}{2(n-1)}.$$\n是否对每个素数 $p\\ge 3$ 都存在整数 $k$ 使得 $a(p)=pk$？",
+      "title": "索莫斯关于 OEIS A115047 的素数整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-064013-4C39-PrimeIndicesDivideTheCorrespondingSomosVolumeCoefficients",
+  "review_scope": {
+    "boundary_cases": "The base at three is in the quantified domain and the only smaller prime, two, lies outside it. At four the sum contains the single index one.",
+    "correspondence": {
+      "conclusion": "For each such index p the corresponding rational value is the image of an integer product p times k.",
+      "correspondence": "The attached inclusive interval supplies both bounds. Recursive arguments are i plus two and n minus i. The existential integer ensures ordinary integer divisibility.",
+      "definitions": "The initial term is one. The inclusive sum uses the two stated binomial factors, both recursive values and the two linear factors, divided by twice the predecessor of n.",
+      "hypotheses": "The offset is three and the only restriction within the published domain is primality of the index.",
+      "reviewer": "site-review-tPHou2-wInkcEKez8IGQditNnDksFrmEKDyr2pAgD4g",
+      "scope": "The question includes the prime three. The modified question for larger primes would be a separate proposition.",
+      "source_statement": "Michael Somos asks whether a prime index divides the corresponding term in his 20 September 2014 comment in OEIS A115047."
+    },
+    "dependencies": "The target uses Mathlib natural primality and binomial coefficients, a finite inclusive interval and rational arithmetic. It assumes no divisibility result.",
+    "domains": "The source sequence has natural indices starting at three. Rational arithmetic models the recurrence, with a signed integer witness for divisibility.",
+    "nonvacuity": "Three is prime, lies in the range, and has sequence value one, so the universal claim has a concrete test case.",
+    "preparer": "site-publication-28e57100c6b90609caa42253a32a4a834b725a90",
+    "reviewer": "site-review-tPHou2-wInkcEKez8IGQditNnDksFrmEKDyr2pAgD4g",
+    "source_sha256": "bbb33c2240b161473670e1eb6eab8c413cf34f2f9ecc1db0905802ed84da3165",
+    "target_digest": "41d3d96f81535edf770171a189334068daef3c949bdac0a8817471abe72d1d47"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Somos"
+    ],
+    "locator": "OEIS A115047, COMMENTS, Michael Somos, Sep 20 2014. See NAME and OFFSET for the recurrence and its domain.",
+    "path": "README.md",
+    "prior_credit": "The original comment makes no exception for the first index. The Trureturing formalization refutes the conjecture at the prime three, where the term is one.",
+    "revision": "28e57100c6b90609caa42253a32a4a834b725a90",
+    "sha256": "bbb33c2240b161473670e1eb6eab8c413cf34f2f9ecc1db0905802ed84da3165"
+  },
+  "source_digest": "bbb33c2240b161473670e1eb6eab8c413cf34f2f9ecc1db0905802ed84da3165",
+  "sources": {
+    "README.md": {
+      "sha256": "bbb33c2240b161473670e1eb6eab8c413cf34f2f9ecc1db0905802ed84da3165"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef somosVolume (n : ℕ) : ℚ :=\n  if h : 3 < n then\n    ∑ i ∈ (Finset.Icc 1 (n - 3)).attach,\n      (n - 4).choose (i.val - 1) * (n.choose (i.val + 1) : ℚ) *\n        somosVolume (i.val + 2) * somosVolume (n - i.val) * (i.val : ℚ) *\n        ((n - i.val - 2 : ℕ) : ℚ) / (2 * ((n - 1 : ℕ) : ℚ))\n  else if n = 3 then 1 else 0\ntermination_by n\ndecreasing_by\n  all_goals\n    have hi := Finset.mem_Icc.mp i.property\n    omega\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → n.Prime → ∃ k : ℤ, somosVolume n = ((n : ℤ) * k : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "41d3d96f81535edf770171a189334068daef3c949bdac0a8817471abe72d1d47"
+  },
+  "target_id": "proposition"
+}

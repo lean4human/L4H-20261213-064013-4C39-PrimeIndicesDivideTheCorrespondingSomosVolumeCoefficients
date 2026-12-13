@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base at three is in the quantified domain and the only smaller prime, two, lies outside it. At four the sum contains the single index one.",
+      "clause": "prime-divisibility",
+      "conclusion": "For each such index p the corresponding rational value is the image of an integer product p times k.",
+      "definitions": "The initial term is one. The inclusive sum uses the two stated binomial factors, both recursive values and the two linear factors, divided by twice the predecessor of n.",
+      "dependencies": "The target uses Mathlib natural primality and binomial coefficients, a finite inclusive interval and rational arithmetic. It assumes no divisibility result.",
+      "hypotheses": "The offset is three and the only restriction within the published domain is primality of the index.",
+      "nonvacuity": "Three is prime, lies in the range, and has sequence value one, so the universal claim has a concrete test case.",
+      "quantifiers": "Every natural index at least three that is prime must admit an integer multiplier, which may depend on that prime.",
+      "scope_and_credit": "Michael Somos posed the conjecture in OEIS A115047 in September 2014. Trureturing supplied the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f858d252355292145d672b10a1becf159791f05be75ae301990ddaf2dedd49a3",
+  "repository": "lean4human/L4H-20261213-064013-4C39-PrimeIndicesDivideTheCorrespondingSomosVolumeCoefficients",
+  "reviewer_operation": "site-review-tPHou2-wInkcEKez8IGQditNnDksFrmEKDyr2pAgD4g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS name gives the complete recurrence and the initial value. Its offset and Michael Somos’s comment fix the domain, primality and divisibility, with no exception for the starting term. The bilingual manuscript and Lean definition retain the same domain and integer witness. The later formal refutation cited in the references therefore answers this exact question.",
+  "source_digest": "bbb33c2240b161473670e1eb6eab8c413cf34f2f9ecc1db0905802ed84da3165",
+  "target_id": "proposition"
+}
