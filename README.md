@@ -1,3 +1,21 @@
+# Somos’s prime divisibility conjecture for OEIS A115047
+
+## Original statement
+
+Let $a(3)=1$ and, for each integer $n>3$, define
+$$a(n)=\sum_{i=1}^{n-3}\frac{\binom{n-4}{i-1}\binom{n}{i+1}a(i+2)a(n-i)\,i(n-i-2)}{2(n-1)}.$$
+Is it true that for every prime $p\ge 3$ there exists an integer $k$ such that $a(p)=pk$?
+
+## Source or original work
+
+Michael Somos, comment on OEIS A115047, 20 September 2014. The recurrence and initial value are given in the entry’s name.
+
+## Definitions and assumptions
+
+The sequence starts at index three. Evaluate the recurrence in the rationals and interpret divisibility using an integer multiplier.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
